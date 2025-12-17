@@ -1,47 +1,77 @@
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "~/components/ui/card";
 import logoDark from "./logo-dark.svg";
 import logoLight from "./logo-light.svg";
+import { Eye, EyeOff } from "lucide-react";
+import { useState } from "react"
+
 
 export function Welcome() {
+  const [showPassword, setShowPassword] = useState(false)
   return (
     <main className="flex items-center justify-center pt-16 pb-4">
-      <div className="flex-1 flex flex-col items-center gap-16 min-h-0">
-        <header className="flex flex-col items-center gap-9">
-          <div className="w-[500px] max-w-[100vw] p-4">
-            <img
-              src={logoLight}
-              alt="React Router"
-              className="block w-full dark:hidden"
-            />
-            <img
-              src={logoDark}
-              alt="React Router"
-              className="hidden w-full dark:block"
-            />
-          </div>
-        </header>
-        <div className="max-w-[300px] w-full space-y-6 px-4">
-          <nav className="rounded-3xl border border-gray-200 p-6 dark:border-gray-700 space-y-4">
-            <p className="leading-6 text-gray-700 dark:text-gray-200 text-center">
-              What&apos;s next?
-            </p>
-            <ul>
-              {resources.map(({ href, text, icon }) => (
-                <li key={href}>
-                  <a
-                    className="group flex items-center gap-3 self-stretch p-3 leading-normal text-blue-700 hover:underline dark:text-blue-500"
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {icon}
-                    {text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </div>
+     <div>
+      <Card className="w-full max-w-sm bg-brand">
+        <CardHeader>
+          <CardTitle>Login to your account</CardTitle>
+          <CardDescription>
+            Enter your username below to login to your account
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form>
+            <div className="flex flex-col gap-6">
+              <div className="grid gap-2">
+                <label htmlFor="email">Email</label>
+                  <input 
+                    id="email"
+                    type="email"
+                    placeholder="byre@gmail.com"
+                    required
+                  />
+                </div>
+                <div className="grid gap-2">
+                  <div className="flex items-center">
+                    <label htmlFor="password">Password</label>
+                    <a 
+                      href="#"
+                      className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+                    >
+                      Forgot password?
+                    </a>
+                  </div>
+
+                  <div className="relative">
+                    <input 
+                      id="password"
+                      type={showPassword ? "text" : "password"}
+                      required
+                      className="pr-10"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-400"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4"/>
+                      ) : (
+                        <Eye className="h-4 w-4"/>
+                      )}
+                    </button>
+
+                  </div>
+
+                </div>
+              </div>
+          </form>
+        </CardContent>
+        <CardFooter className="flex-col gap-2">
+          <button type="submit" className="w-full">
+            Login
+          </button>
+        </CardFooter>
+      </Card>
+     </div>
     </main>
   );
 }
